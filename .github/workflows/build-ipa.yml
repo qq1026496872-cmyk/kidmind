@@ -12,6 +12,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Select newest Xcode (prefer 26)
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$XC" ]; then XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -n 1); fi
+          echo "Using $XC"
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
       - name: Unzip source
         run: unzip -o KidMind-source.zip
       - name: Show Xcode version
